@@ -26,9 +26,9 @@ const { title, preTitle, description, overlapShape } = Astro.props;
         )}
       </div>
       {description && (
-        <p
-          class="text-text-base-body text-lg md:max-w-xl"
-          set:html={markdownify(description)}
+        <div
+          class="text-text-base-body text-lg md:max-w-xl space-y-4 [&_a]:underline [&_a]:text-text-brand-default"
+          set:html={markdownify(description, true)}
         />
       )}
     </div>

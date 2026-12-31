@@ -44,9 +44,9 @@ const tocEnabled =
           <div class="space-y-8 lg:max-w-3xl">
             {title && <h1 class="h2" set:html={title} />}
             {excerpt && (
-              <p
-                set:html={markdownify(excerpt)}
-                class="text-text-base-description text-body-xl font-medium"
+              <div
+                set:html={markdownify(excerpt, true)}
+                class="text-text-base-description text-body-xl font-medium space-y-4 [&_a]:underline [&_a]:text-text-brand-default"
               />
             )}
             {(author || timeReadingEstimated) && (
