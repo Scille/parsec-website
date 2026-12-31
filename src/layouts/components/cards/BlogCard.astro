@@ -118,9 +118,9 @@ const isHorizontal = layout === "horizontal";
       />
     )}
     {excerpt && (
-      <p
-        class="text-body-lg text-text-base-body"
-        set:html={markdownify(excerpt)}
+      <div
+        class="text-body-lg text-text-base-body line-clamp-3 space-y-2"
+        set:html={markdownify(excerpt, true)}
       />
     )}
     {(authorEntry?.title || timeReadingEstimated) && (
