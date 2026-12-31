@@ -1,0 +1,134 @@
+---
+title: "What's new in Parsec 3.12"
+image: "/images/blog/whats-new-in-parsec-v3-11.png"
+date: 2027-01-06
+author: "Marcos Medrano"
+categories:
+  - Releases
+draft: false
+excerpt: >
+  Parsec 3.12 is one of our biggest updates yet! The long-awaited **Real-Time Collaborative
+  Editing**, Dark Mode, Activity Timelines, Recovery Contacts and a cleaner everyday interface.
+---
+
+import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
+
+## ✨ New Features
+
+### Real-Time Collaboration with Editics
+
+Parsec 3.12 unlocks full **secure, real-time collaborative document editing** through **Editics**.
+Multiple team members can now work on the same document simultaneously and see live updates from
+collaborators while keeping data protected by end-to-end encryption.
+
+<OptimizedImage
+  src="editics-collaboration.en.png"
+  alt="Document open in the Editics editor with multiple collaborators editing simultaneously"
+/>
+
+You can also **export to PDF** your documents, spreadsheets, and presentations directly from the
+editor, access all editor settings from a consolidated **Options** menu, and keep working seamlessly
+with offline mode on the web.
+
+### Dark Mode & System Theme Support
+
+You can now switch Parsec to **Dark** theme for more comfortable viewing in low-light environments,
+or select the **System** option to automatically match your operating system's appearance.
+
+<OptimizedImage
+  src="dark-theme.en.png"
+  alt="Parsec interface shown in the new Dark theme"
+/>
+
+### Track Activity with Workspace & User Timelines
+
+To give teams and administrators better visibility, we've replaced the old notification area with
+two dedicated **Timeline** views:
+
+- **Workspace Timeline:** Track key events inside a workspace, including added or removed members,
+  role changes, and workspace renames.
+- **Users Timeline:** Monitor organization-wide user activity such as invitations and revocations.
+
+Administrators can also export Workspace or User activity logs in JSON format for auditing, and
+view **Invited by** and **Revoked by** fields directly inside user details.
+
+<OptimizedImage
+  src="workspace-timeline.en.png"
+  alt="Workspace Timeline displaying recent member and role activity"
+/>
+
+### Regain Access with Recovery Contacts
+
+Parsec 3.12 introduces **Recovery contacts** as a new way to safeguard access to your organization.
+You can now designate three or more trusted contacts who can help you recover your access if you
+ever get locked out.
+
+Check out [Recovery Contacts](https://docs.parsec.cloud/en/3.12.0/userguide/recovery-contacts.html)
+in the User Guide to learn more about how it works.
+
+### Cleaner User Interface, Improved User Experience
+
+Navigating your files and spaces is faster and easier across the app:
+
+- **Cleaner Home Page:** The home screen has been redesigned for a cleaner, more focused experience.
+- **Workspace Details Window:** Inspect workspace information in one place via the new details modal
+  in the workspace context menu.
+- **One-Click Path Copying:** Use the new **Copy path** button while browsing a workspace to easily
+  share a folder's exact location with teammates.
+- **Global Upload Progress:** View overall file upload status in the **Background tasks** window
+  while syncing with the server.
+- **Faster PDF Viewing:** Parsec now uses the browser's native PDF viewer by default for smoother performance.
+
+<OptimizedImage
+  src="home-and-workspace-details.en.png"
+  alt="Redesigned Parsec home page and workspace details modal"
+/>
+
+### Safer User Management & Clearer Organization Info
+
+- **Revoke confirmation:** Revoking a user now requires a mandatory confirmation step to prevent accidental removals.
+- **Sequester service status:** The Information page now shows whether a Sequester service is configured for the organization.
+- **Organization limits:** Administrators receive clear alerts when reaching their organization's user limit,
+- **Improved SSO login messages:** Single Sign-On displays more specific error messages if a login issue occurs.
+
+### Parsec CLI
+
+Parsec CLI ships with the following improvements:
+
+- Automatically detects when to use an interactive prompt instead of reading `stdin` (removing the `--password-stdin` flag)
+- Added support for TOTP-protected devices
+- Added command to convert `parsec3` links into redirection URLs.
+
+---
+
+## 🐛 Bug Fixes
+
+- **Blocking at Parsec shutdown:** Fixed an issue where an unsaved document could prevent Parsec from closing properly.
+- **No audio on Linux:** Fixed an issue where audio failed to play in the built-in video player on Linux (snap).
+- **macOS & Windows file fixes:** Restored file renaming directly from the macOS Finder, and fixed
+  file name encoding issues in the Windows mountpoint preventing apps like LibreOffice to correctly
+  open and save documents.
+- **Improved OpenDocument support**: improved compatibility and handling for ODT, ODP, and ODS files.
+- **Editor minor fixes:** Fixed an issue where clicking the save icon selected the entire editor
+  screen, and removed a false warning claiming a file was taking too long to open after it had
+  already loaded.
+- **UI & navigation polish:** ensured workspace users always sort consistently in List mode,
+  restored missing pending join request badges, and refined banner and popover layouts.
+
+---
+
+## 🔧 Improvements Under the Hood
+
+- Improved the desktop shutdown sequence to ensure clean logouts.
+- Hid the blank background screen while the document editor loads.
+- Added support for multi-SSO configuration allowing to setup multiple SSO providers.
+
+---
+
+## Sources
+
+For more information, please check the complete list of changes on the
+[changelog](https://docs.parsec.cloud/en/v3.12/history.html).
+
+As always, update from the app itself - or grab the latest version from our
+[Download](https://parsec.cloud/download/) page. Enjoy!

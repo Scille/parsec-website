@@ -1,0 +1,159 @@
+---
+title: "What's new in Parsec 3.12"
+image: "/images/blog/whats-new-in-parsec-v3-12.png"
+date: 2027-01-06
+author: "Marcos Medrano"
+categories:
+  - Releases
+draft: false
+excerpt: >
+  La version 3.12 de Parsec est l'une de nos plus importantes mises à jour à ce jour ! Elle inclut
+  la fonctionnalité tant attendue de **modification collaborative en temps réel**, le mode sombre,
+  l'activité des espaces de travail et des utilisateurs, les contacts de secours et une interface
+  quotidienne plus épurée.
+---
+
+import OptimizedImage from "@/components/utilities/OptimizedImage.astro";
+
+## ✨ Nouvelles fonctionnalités
+
+### Collaboration en temps réel avec Editics
+
+Parsec 3.12 offre une **édition collaborative de documents sécurisée et en temps réel** grâce à
+**Editics**. Plusieurs membres d'une équipe peuvent désormais travailler simultanément sur le même
+document et voir les modifications apportées en direct par leurs collaborateurs, tout en bénéficiant
+d'une protection des données grâce au chiffrement de bout en bout.
+
+<OptimizedImage
+  src="editics-collaboration.fr.png"
+  alt="Document ouvert dans l'éditeur Editics, avec plusieurs collaborateurs travaillant simultanément sur le document"
+/>
+
+Vous pouvez également **exporter au format PDF** vos documents, feuilles de calcul et présentations
+directement depuis l' éditeur, accéder à tous les paramètres de l'éditeur depuis un menu **Options**
+centralisé, et continuer à travailler en toute fluidité en mode hors ligne sur le Web.
+
+### Mode sombre et prise en charge du thème système
+
+Vous pouvez désormais basculer Parsec en thème **sombre** pour un confort de lecture accru dans les
+environnements peu éclairés, ou sélectionner l'option **Système** pour que l'apparence s'adapte
+automatiquement à celle de votre système d'exploitation.
+
+<OptimizedImage
+  src="dark-theme.fr.png"
+  alt="Interface de Parsec affichée dans le nouveau thème sombre"
+/>
+
+### Suivre l'activité des espaces de travail et des utilisateurs
+
+Afin d'offrir une meilleure visibilité aux équipes et aux administrateurs, nous avons remplacé
+l'ancienne zone de notifications par deux vues **Activités** dédiées :
+
+- **Activité de l'espace de travail :** suivez les événements clés au sein d'un espace de
+  travail, notamment les ajouts ou suppressions de membres, les changements de rôle et les
+  changements de nom de l'espace de travail.
+- **Activité des utilisateurs :** surveillez l'activité des utilisateurs à l'échelle de
+  l'organisation, telle que les invitations et les révocations.
+
+Les administrateurs peuvent également exporter les logs d'activité de l'espace de travail ou des
+utilisateurs au format JSON à des fins d'audit, et consulter les champs **Invité par** et
+**Révoqué par** directement dans les détails de l'utilisateur.
+
+<OptimizedImage
+  src="workspace-timeline.fr.png"
+  alt="Chronologie de l'espace de travail affichant l'activité récente des membres et des rôles"
+/>
+
+### Récupérer l'accès grâce aux contacts de récupération
+
+La version 3.12 de Parsec introduit les **contacts de récupération**, un nouveau moyen de sécuriser
+l'accès à votre organisation. Vous pouvez désormais désigner au moins trois contacts de confiance
+qui pourront vous aider à récupérer votre accès si jamais vous vous retrouvez bloqué.
+
+Consultez la section [Contacts de récupération](https://docs.parsec.cloud/fr/3.12.0/userguide/recovery-contacts.html)
+du Guide Utilisateur pour en savoir plus sur leur fonctionnement.
+
+### Interface utilisateur épurée, expérience utilisateur améliorée
+
+La navigation parmi vos fichiers et vos espaces est désormais plus rapide et plus facile dans toute
+l'application :
+
+- **Page d'accueil épurée :** l'écran d'accueil a été repensé pour offrir une expérience plus épurée
+  et mieux ciblée.
+- **Fenêtre de détails de l'espace de travail :** consultez les informations relatives à l'espace de
+  travail en un seul endroit grâce à la nouvelle fenêtre modale de détails accessible depuis le menu
+  contextuel de l'espace de travail.
+- **Copie du chemin d'accès en un clic :** un nouveau bouton permet de **copier le chemin d'accès**
+  lorsque vous naviguez dans un espace de travail pour partager facilement l'emplacement exact d'un
+  dossier avec vos collègues.
+- **Progression globale du téléchargement :** consultez l'état général du téléchargement des
+  fichiers dans la fenêtre **Tâches en arrière-plan** pendant la synchronisation avec le serveur.
+- **Affichage plus rapide des PDF :** Parsec utilise désormais par défaut la visionneuse PDF native
+  du navigateur pour des performances plus fluides.
+
+<OptimizedImage
+  src="home-and-workspace-details.en.png"
+  alt="Nouvelle conception de la page d'accueil de Parsec et de la fenêtre modale des détails de l'espace de travail"
+/>
+
+### Gestion des utilisateurs plus sécurisée et informations sur l'organisation plus claires
+
+- **Confirmation de révocation :** la révocation d'un utilisateur nécessite désormais une étape de
+  confirmation obligatoire afin d'éviter toute suppression accidentelle.
+- **État du service Sequester :** la page « Informations » indique désormais si un service Sequester
+  est configuré pour l'organisation.
+- **Limites de l'organisation :** les administrateurs reçoivent des alertes claires lorsque la
+  limite d'utilisateurs de leur organisation est atteinte,
+- **Amélioration des messages de connexion SSO :** l'authentification unique (SSO) affiche des
+  messages d'erreur plus précis en cas de problème de connexion.
+
+### Interface CLI de Parsec
+
+L'interface CLI de Parsec intègre les améliorations suivantes :
+
+- Détection automatique du moment où il faut utiliser une invite interactive au lieu de lire `stdin`
+  (suppression de l'option `--password-stdin`)
+- Prise en charge ajoutée des appareils protégés par TOTP
+- Ajout d'une commande permettant de convertir les liens `parsec3` en URL de redirection.
+
+---
+
+## 🐛 Principaux correctifs de bugs
+
+- **Blocage lors de la fermeture de Parsec :** correction d'un problème où un document non
+  enregistré pouvait empêcher Parsec de se fermer correctement.
+- **Absence de son sous Linux :** correction d'un problème où le son ne s'affichait pas dans le
+  lecteur vidéo intégré sous Linux (snap).
+- **Corrections concernant les fichiers sous macOS et Windows :** rétablissement de la possibilité
+  de renommer des fichiers directement depuis le Finder de macOS, et correction des problèmes
+  d'encodage des noms de fichiers au niveau du point de montage Windows qui empêchaient des
+  applications telles que LibreOffice d' ouvrir et d'enregistrer correctement les documents.
+- **Prise en charge améliorée du format OpenDocument** : compatibilité et gestion améliorées pour
+  les fichiers ODT, ODP et ODS.
+- **Corrections mineures dans l'éditeur :** correction d'un problème où cliquer sur l'icône
+  d'enregistrement sélectionnait l'intégralité de l'écran de l'éditeur, et suppression d'un faux
+  avertissement indiquant qu'un fichier mettait trop de temps à s'ouvrir alors qu'il était déjà
+  chargé.
+- **Améliorations de l'interface utilisateur et de la navigation :** garantie d'un tri toujours
+  cohérent des utilisateurs de l'espace de travail en mode Liste, restauration des badges manquants
+  pour les demandes de participation en attente, et amélioration de la mise en page des bannières et
+  des fenêtres contextuelles.
+
+---
+
+## 🔧 Améliorations techniques
+
+- Amélioration de la séquence d'arrêt du bureau pour garantir des déconnexions sans problème.
+- Masquage de l'écran d'arrière-plan vide pendant le chargement de l'éditeur de documents.
+- Ajout de la prise en charge de la configuration multi-SSO permettant de configurer plusieurs
+  fournisseurs SSO.
+
+---
+
+## Sources
+
+Pour plus d'informations, veuillez consulter la liste complète des modifications dans le
+[Changelog](https://docs.parsec.cloud/fr/v3.12/history.html).
+
+Comme toujours, effectuez la mise à jour depuis l'application elle-même - ou téléchargez la dernière
+version depuis notre [page de téléchargement](https://parsec.cloud/fr/download/).
